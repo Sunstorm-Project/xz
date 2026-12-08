@@ -8,7 +8,8 @@ build_xz() {
     local dest="${STAGING}/xz"
     rm -rf "$dest" "${WORK}/xz-${VERSION}"
 
-    download "${URL}" "${SOURCES}/xz-${VERSION}.tar.gz"
+    download "${URL}" "${SOURCES}/xz-${VERSION}.tar.gz" || return 1
+    verify_sha256 "${SOURCES}/xz-${VERSION}.tar.gz" "${SHA256}" || return 1
     cd "$WORK" && tar xf "${SOURCES}/xz-${VERSION}.tar.gz"
 
     std_cross_build xz "${WORK}/xz-${VERSION}" "$dest" \
